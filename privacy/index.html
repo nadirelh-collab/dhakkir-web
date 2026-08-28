@@ -1,0 +1,236 @@
+<title>Dhakkir Privacy</title>
+
+<style>
+  /* Dhakkir's own tokens: obsidian ground, emerald structure, ivory ink.
+     Light is the parchment mode from the app, not an inverted dark. */
+  :root {
+    --ground:      #FAF7F1;
+    --raised:      #FFFDF8;
+    --note:        #E7EBE4;
+    --ink:         #14201B;
+    --ink-body:    #3E4842;
+    --ink-muted:   #5A625C;
+    --emerald:     #0B6349;
+    --emerald-dim: #0E7A5A;
+    --rule:        rgba(20, 32, 27, 0.12);
+    --rule-soft:   rgba(20, 32, 27, 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #070908;
+      --raised:      #101A16;
+      --note:        #16211C;
+      --ink:         #F2EFE8;
+      --ink-body:    #CFCBC2;
+      --ink-muted:   #9C978D;
+      --emerald:     #2FD3A0;
+      --emerald-dim: #17A67B;
+      --rule:        rgba(242, 239, 232, 0.14);
+      --rule-soft:   rgba(242, 239, 232, 0.07);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:      #070908;
+    --raised:      #101A16;
+    --note:        #16211C;
+    --ink:         #F2EFE8;
+    --ink-body:    #CFCBC2;
+    --ink-muted:   #9C978D;
+    --emerald:     #2FD3A0;
+    --emerald-dim: #17A67B;
+    --rule:        rgba(242, 239, 232, 0.14);
+    --rule-soft:   rgba(242, 239, 232, 0.07);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink-body);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0;
+    padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 2rem) 6rem;
+  }
+
+  .page { max-width: 41rem; margin: 0 auto; display: flex; flex-direction: column; gap: 2.75rem; }
+
+  header { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .wordmark {
+    font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.75rem;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .wordmark .ar { color: var(--emerald-dim); margin-inline-start: 0.5rem; font-size: 1.5rem; }
+
+  h1 {
+    font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    line-height: 1.15;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .updated {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  h2 {
+    font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin: 0 0 0.75rem;
+    text-wrap: balance;
+  }
+
+  section { display: flex; flex-direction: column; }
+  section + section { border-top: 1px solid var(--rule-soft); padding-top: 2.25rem; }
+
+  p { margin: 0 0 1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  strong { color: var(--ink); font-weight: 600; }
+
+  /* The one loud element on the page: the answer, stated before the detail. */
+  .headline-answer {
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    border-inline-start: 3px solid var(--emerald-dim);
+    border-radius: 10px;
+    padding: 1.5rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .headline-answer .lede {
+    font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.3rem;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .headline-answer p { font-size: 0.95rem; color: var(--ink-muted); }
+
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  .scroller { overflow-x: auto; }
+  th, td { text-align: start; padding: 0.7rem 0.9rem 0.7rem 0; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+  th { color: var(--ink); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  td:first-child { color: var(--ink); white-space: nowrap; padding-inline-end: 1.5rem; }
+
+  ul { margin: 0; padding-inline-start: 1.15rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  li::marker { color: var(--emerald-dim); }
+
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.87em;
+    background: var(--note);
+    padding: 0.12em 0.4em;
+    border-radius: 4px;
+    color: var(--ink);
+  }
+
+  a { color: var(--emerald); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--emerald-dim); outline-offset: 3px; border-radius: 2px; }
+
+  footer {
+    border-top: 1px solid var(--rule-soft);
+    padding-top: 1.75rem;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+</style>
+
+<div class="page">
+  <header>
+    <div class="wordmark">Dhakkir <span class="ar">ذَكِّر</span></div>
+    <h1>Privacy Policy</h1>
+    <div class="updated">Last updated 27 August 2026 · Version 1.0.0</div>
+  </header>
+
+  <div class="headline-answer">
+    <div class="lede">Dhakkir collects no data about you. Nothing you do in the app is sent anywhere, because the app has no way to send it.</div>
+    <p>There is no account, no advertising, no analytics and no tracking. The app makes no network requests at all.</p>
+  </div>
+
+  <section>
+    <h2>What is stored, and where</h2>
+    <p>Dhakkir keeps a small amount of information so it can work the way you left it. All of it stays on your device.</p>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr><th scope="col">What</th><th scope="col">Why it exists</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Your settings</td><td>Language, appearance, reminder frequency, quiet hours, whether transliteration is shown</td></tr>
+          <tr><td>Saved items</td><td>The reminders, verses and narrations you bookmark, and any private note you attach to one</td></tr>
+          <tr><td>Prayer records</td><td>The prayers you choose to note down, so the app can show your own week back to you</td></tr>
+          <tr><td>Journey progress</td><td>Which day of a journey you have reached</td></tr>
+          <tr><td>Reminder history</td><td>Which reminders were recently shown, so the same one is not repeated</td></tr>
+          <tr><td>Zakat draft</td><td>Figures you typed into the calculator, so they are still there when you return</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:1.25rem">This lives in the app's own container and in an App Group that Dhakkir shares with its own Home Screen and Lock Screen widgets. Nothing else can read it, and none of it leaves the device.</p>
+  </section>
+
+  <section>
+    <h2>What Dhakkir does not do</h2>
+    <ul>
+      <li><strong>No account.</strong> There is no sign-in, no profile and no password.</li>
+      <li><strong>No network.</strong> The app contains no networking code. Every verse, narration and lesson is bundled inside the app, which is why it works in airplane mode.</li>
+      <li><strong>No advertising.</strong> No ad SDKs, no ad identifiers, no ad network is linked.</li>
+      <li><strong>No analytics.</strong> No usage statistics, no crash reporting, no third-party frameworks of any kind.</li>
+      <li><strong>No tracking.</strong> Nothing about you is linked to anything about you elsewhere, so the App Tracking Transparency prompt never appears.</li>
+      <li><strong>No location.</strong> Dhakkir never asks for your location and does not use location services.</li>
+      <li><strong>No purchases.</strong> There is nothing to buy, and no subscription.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Notifications</h2>
+    <p>Reminders are scheduled and delivered entirely by your device. Dhakkir explains why it would like to send notifications before the system asks you, and the app works fully if you decline. Nothing about a reminder — that it was scheduled, delivered or opened — is reported anywhere.</p>
+  </section>
+
+  <section>
+    <h2>Your own notes</h2>
+    <p>You can attach a private note to something you have saved, or write a short reflection. These are yours. They stay on your device, there is no way to publish or share them from inside the app, and nobody else can read them.</p>
+  </section>
+
+  <section>
+    <h2>Deleting everything</h2>
+    <p>Open <strong>Settings</strong> from the gear on the Today screen and choose <strong>Delete my data</strong>. This removes your saved items, notes, prayer records, journey progress, reminder history and any zakat draft immediately and permanently from the device. Your settings, such as language, appearance and whether the pronunciation line is shown, are kept so the app still opens the way you like it.</p>
+    <p>Deleting the app removes everything, including the settings.</p>
+  </section>
+
+  <section>
+    <h2>Children</h2>
+    <p>Dhakkir is suitable for a broad audience and collects nothing from anyone, of any age.</p>
+  </section>
+
+  <section>
+    <h2>Privacy manifest</h2>
+    <p>Both the app and its widget ship an Apple privacy manifest declaring no collected data and no tracking domains. Two required-reason APIs are declared: reading and writing your settings on the device (<code>CA92.1</code>) and reading the bundled content files (<code>3B52.1</code>). Neither is used to identify you.</p>
+  </section>
+
+  <section>
+    <h2>Changes</h2>
+    <p>If a future version of Dhakkir ever collects anything, this page will say so before that version is released, and the app will ask you first.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Questions about privacy in Dhakkir can be sent to <a href="mailto:REPLACE-ME@example.com">REPLACE-ME@example.com</a>.</p>
+  </section>
+
+  <footer>
+    Dhakkir · ذَكِّر — 2026 Nadir El Hammouti
+  </footer>
+</div>

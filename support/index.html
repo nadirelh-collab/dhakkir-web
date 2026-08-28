@@ -1,0 +1,216 @@
+<title>Dhakkir Support</title>
+
+<style>
+  :root {
+    --ground:      #FAF7F1;
+    --raised:      #FFFDF8;
+    --note:        #E7EBE4;
+    --ink:         #14201B;
+    --ink-body:    #3E4842;
+    --ink-muted:   #5A625C;
+    --emerald:     #0B6349;
+    --emerald-dim: #0E7A5A;
+    --rule:        rgba(20, 32, 27, 0.12);
+    --rule-soft:   rgba(20, 32, 27, 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #070908;
+      --raised:      #101A16;
+      --note:        #16211C;
+      --ink:         #F2EFE8;
+      --ink-body:    #CFCBC2;
+      --ink-muted:   #9C978D;
+      --emerald:     #2FD3A0;
+      --emerald-dim: #17A67B;
+      --rule:        rgba(242, 239, 232, 0.14);
+      --rule-soft:   rgba(242, 239, 232, 0.07);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:      #070908;
+    --raised:      #101A16;
+    --note:        #16211C;
+    --ink:         #F2EFE8;
+    --ink-body:    #CFCBC2;
+    --ink-muted:   #9C978D;
+    --emerald:     #2FD3A0;
+    --emerald-dim: #17A67B;
+    --rule:        rgba(242, 239, 232, 0.14);
+    --rule-soft:   rgba(242, 239, 232, 0.07);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink-body);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0;
+    padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 2rem) 6rem;
+  }
+
+  .page { max-width: 41rem; margin: 0 auto; display: flex; flex-direction: column; gap: 2.75rem; }
+
+  header { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .wordmark {
+    font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.75rem;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .wordmark .ar { color: var(--emerald-dim); margin-inline-start: 0.5rem; font-size: 1.5rem; }
+
+  h1 {
+    font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    line-height: 1.15;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .standfirst { font-size: 1.05rem; color: var(--ink-muted); max-width: 34rem; }
+
+  h2 {
+    font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin: 0 0 1rem;
+    text-wrap: balance;
+  }
+
+  section { display: flex; flex-direction: column; }
+  section + section { border-top: 1px solid var(--rule-soft); padding-top: 2.25rem; }
+
+  p { margin: 0 0 1rem; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--ink); font-weight: 600; }
+
+  .qa { display: flex; flex-direction: column; gap: 1.5rem; }
+  .qa h3 {
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 0.35rem;
+  }
+  .qa p { margin: 0; font-size: 0.97rem; }
+
+  .path {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.86em;
+    background: var(--note);
+    padding: 0.12em 0.45em;
+    border-radius: 4px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .contact {
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    border-inline-start: 3px solid var(--emerald-dim);
+    border-radius: 10px;
+    padding: 1.5rem 1.6rem;
+  }
+  .contact h2 { margin-bottom: 0.5rem; }
+
+  a { color: var(--emerald); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--emerald-dim); outline-offset: 3px; border-radius: 2px; }
+
+  footer {
+    border-top: 1px solid var(--rule-soft);
+    padding-top: 1.75rem;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+</style>
+
+<div class="page">
+  <header>
+    <div class="wordmark">Dhakkir <span class="ar">ذَكِّر</span></div>
+    <h1>Support</h1>
+    <p class="standfirst">A daily Islamic companion: one reminder, worship guidance, and something you can act on. Here is how to get it doing what you want.</p>
+  </header>
+
+  <section>
+    <h2>Getting started</h2>
+    <div class="qa">
+      <div>
+        <h3>Do I need an account?</h3>
+        <p>No. There is no sign-in and no password. Open the app and it works.</p>
+      </div>
+      <div>
+        <h3>Does it need the internet?</h3>
+        <p>No. Everything is inside the app. It works on a plane, in a basement, with the phone in airplane mode.</p>
+      </div>
+      <div>
+        <h3>Where is everything?</h3>
+        <p>Five tabs. <strong>Today</strong> is the daily reminder. <strong>Learn</strong> holds lessons and the New Muslim path. <strong>Worship</strong> has salah, wudu, dhikr, du'a and the zakat calculator. <strong>Life</strong> covers the heart, hardship, family, money, work and business. <strong>Library</strong> is what you saved.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Common questions</h2>
+    <div class="qa">
+      <div>
+        <h3>I can't read Arabic. Can I still use it?</h3>
+        <p>Yes. Anything you are meant to recite shows the Arabic, how to say it in Latin letters, and what it means. If you would rather not see the Latin line, turn it off under <span class="path">Settings › Pronunciation line</span>. It is on by default if you told the app you are new to Islam or still learning.</p>
+      </div>
+      <div>
+        <h3>How do I change how often reminders arrive?</h3>
+        <p>Open Settings from the gear on Today. You can choose one, two, three or five a day, or set your own, and set quiet hours so nothing arrives while you sleep. You can also mute or boost individual topics.</p>
+      </div>
+      <div>
+        <h3>I'm not getting notifications.</h3>
+        <p>Check that you allowed them: iOS <strong>Settings › Dhakkir › Notifications</strong>. If they are on there and still nothing arrives, check quiet hours inside Dhakkir's own settings, and make sure your reminder count is not set to a frequency you have already received today.</p>
+      </div>
+      <div>
+        <h3>Does recording my prayers score me?</h3>
+        <p>No, and it never will. There are no streaks, points or badges. After a week or so of records the app may show you a quiet observation about your own week, such as which prayer you most often recorded late, and offer to adjust a reminder. Recording is optional and nothing is required of you.</p>
+      </div>
+      <div>
+        <h3>Which languages does it support?</h3>
+        <p>The interface is in English, Nederlands and العربية. Dhakkir's own explanations are written in English and Dutch. The Qur'an is shown in Arabic with a transliteration and an English translation.</p>
+      </div>
+      <div>
+        <h3>Where do the verses and narrations come from?</h3>
+        <p>Open <span class="path">Settings › About › Sources and grading</span>. It lists exactly what is in this release, which collections the narrations come from, how they are graded, and states plainly that no scholar has reviewed the content.</p>
+      </div>
+      <div>
+        <h3>How do I add a widget?</h3>
+        <p>Touch and hold your Home Screen or Lock Screen, tap Edit or the plus, search for Dhakkir, and pick a size. The widget works offline like the rest of the app.</p>
+      </div>
+      <div>
+        <h3>How do I delete what the app has stored?</h3>
+        <p><span class="path">Settings › Delete my data</span> removes your saved items, notes, prayer records, journey progress and reminder history from the device immediately. Deleting the app removes everything, including your settings.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reporting a mistake in the content</h2>
+    <p>If a verse, a narration or a reference looks wrong, please report it. Include the screen you were on and the reference shown on the card. Corrections to religious content are the reports we act on first.</p>
+  </section>
+
+  <section class="contact">
+    <h2>Contact</h2>
+    <p>Email <a href="mailto:REPLACE-ME@example.com">REPLACE-ME@example.com</a>. Please say which iPhone and which iOS version you are using, and what you were doing when it happened.</p>
+  </section>
+
+  <section>
+    <h2>Privacy</h2>
+    <p>Dhakkir collects nothing. No account, no advertising, no analytics, no tracking, and no network requests at all. The full statement is on the <a href="../privacy/">privacy page</a>.</p>
+  </section>
+
+  <footer>
+    Dhakkir · ذَكِّر — 2026 Nadir El Hammouti
+  </footer>
+</div>

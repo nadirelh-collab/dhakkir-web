@@ -1,0 +1,23 @@
+<title>Dhakkir</title>
+<style>
+  :root { --ground:#FAF7F1; --ink:#14201B; --muted:#5A625C; --emerald:#0B6349; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --ground:#070908; --ink:#F2EFE8; --muted:#9C978D; --emerald:#2FD3A0; } }
+  :root[data-theme="dark"] { --ground:#070908; --ink:#F2EFE8; --muted:#9C978D; --emerald:#2FD3A0; }
+  body { background:var(--ground); color:var(--muted); margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size:17px;
+    min-height:100vh; display:grid; place-items:center; padding:2rem; }
+  .card { max-width:26rem; display:flex; flex-direction:column; gap:1.25rem; text-align:center; }
+  h1 { font-family: ui-serif, "Iowan Old Style", Palatino, Georgia, serif;
+    color:var(--ink); font-size:2rem; margin:0; font-weight:600; }
+  .ar { color:var(--emerald); }
+  nav { display:flex; gap:1.5rem; justify-content:center; }
+  a { color:var(--emerald); text-underline-offset:3px; }
+  a:focus-visible { outline:2px solid var(--emerald); outline-offset:3px; border-radius:2px; }
+  p { margin:0; }
+</style>
+<div class="card">
+  <h1>Dhakkir <span class="ar">ذَكِّر</span></h1>
+  <p>A daily Islamic companion for iPhone. One reminder, worship guidance, and something you can act on.</p>
+  <nav><a href="support/">Support</a><a href="privacy/">Privacy</a></nav>
+</div>
